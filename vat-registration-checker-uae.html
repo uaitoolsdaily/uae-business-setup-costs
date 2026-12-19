@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE VAT Registration Checker: AED 375,000 Mandatory Threshold</title>
+<meta name="description" content="Check whether you must register for UAE VAT. Mandatory above AED 375,000 of taxable supplies, voluntary from AED 187,500.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-business-setup-costs/vat-registration-checker-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-business-setup-costs/vat-registration-checker-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-business-setup-costs/ar-vat-registration-checker-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When must a business register for VAT in the UAE?","acceptedAnswer":{"@type":"Answer","text":"When taxable supplies exceed AED 375,000 in the past 12 months or are expected to in the next 30 days."}},{"@type":"Question","name":"What is the voluntary threshold?","acceptedAnswer":{"@type":"Answer","text":"AED 187,500 of supplies or expenses."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Business Setup Costs</a><a class="lang" href="ar-vat-registration-checker-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE VAT Registration Checker</h1>
+<p class="lead">Find out if you must or can register for VAT.</p>
+<form id="f" class="card" novalidate>
+  <label for="sales">Taxable supplies, last 12 months (AED)</label>
+  <input id="sales" name="sales" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 400000">
+  <label for="exp">Taxable expenses (AED, optional)</label>
+  <input id="exp" name="exp" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Planning estimates only.</strong> Licence, visa and office fees differ by authority, free zone and business activity, and change often. Every cost field is pre-filled with an editable placeholder, not an official tariff. Get a written quote from the Department of Economy and Tourism or your chosen free zone. Corporate tax and VAT rules come from the UAE Federal Tax Authority; confirm with them or a licensed tax agent. Not legal or tax advice.</div>
+<h2>UAE VAT registration thresholds</h2><ul><li><strong>Mandatory:</strong> taxable supplies above AED 375,000 over the past 12 months, or expected above that in the next 30 days.</li><li><strong>Voluntary:</strong> supplies or expenses above AED 187,500.</li><li>VAT rate is 5%.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>When must a business register for VAT in the UAE?</summary><p>When taxable supplies exceed AED 375,000 in the past 12 months or are expected to in the next 30 days.</p></details>
+<details><summary>What is the voluntary threshold?</summary><p>AED 187,500 of supplies or expenses.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Setup cost estimator</a></li><li><a href="corporate-tax-calculator-uae.html">Corporate tax calculator</a></li><li><a href="vat-registration-checker-uae.html">VAT registration checker</a></li><li><a href="free-zone-vs-mainland-uae.html">Free zone vs mainland</a></li><li><a href="corporate-tax-registration-checklist.html">Tax registration checklist</a></li><li><a href="examples.html">Corporate tax examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Business Setup Costs · <a href="privacy.html">Privacy</a> · Planning estimates, not quotes.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var s=parseFloat(f.sales.value),e=parseFloat(f.exp.value)||0;
+if(isNaN(s)||s<0)return fail("Please enter your taxable supplies.");
+var v,c;
+if(s>375000){v="Registration is mandatory";}else if(s>=187500||e>=187500){v="You may register voluntarily";}else{v="Not required yet";}
+show('<div>Result</div><div class="big">'+v+'</div><table><tr><td>Taxable supplies (12 months)</td><td>'+money(s)+'</td></tr><tr><td>Mandatory threshold</td><td>'+money(375000)+'</td></tr><tr><td>Voluntary threshold</td><td>'+money(187500)+'</td></tr></table><p>The mandatory threshold is tested on taxable supplies in the past 12 months or expected in the next 30 days.</p>');
+});
+})();
+</script>
+</body>
+</html>
