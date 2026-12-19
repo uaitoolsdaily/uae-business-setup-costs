@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Corporate Tax Calculator: 0% up to AED 375,000, 9% Above</title>
+<meta name="description" content="Free UAE corporate tax calculator. Enter taxable profit to see tax at 0% up to AED 375,000 and 9% above, plus profit after tax.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-business-setup-costs/corporate-tax-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-business-setup-costs/corporate-tax-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-business-setup-costs/ar-corporate-tax-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the UAE corporate tax rate?","acceptedAnswer":{"@type":"Answer","text":"0% on taxable profit up to AED 375,000 and 9% above that."}},{"@type":"Question","name":"Do free zone companies pay corporate tax?","acceptedAnswer":{"@type":"Answer","text":"It depends. Qualifying Free Zone Persons can have a 0% rate on qualifying income. Check with the Federal Tax Authority."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Business Setup Costs</a><a class="lang" href="ar-corporate-tax-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Corporate Tax Calculator</h1>
+<p class="lead">Work out corporate tax on your taxable profit.</p>
+<form id="f" class="card" novalidate>
+  <label for="profit">Yearly taxable profit (AED)</label>
+  <input id="profit" name="profit" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 600000">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Planning estimates only.</strong> Licence, visa and office fees differ by authority, free zone and business activity, and change often. Every cost field is pre-filled with an editable placeholder, not an official tariff. Get a written quote from the Department of Economy and Tourism or your chosen free zone. Corporate tax and VAT rules come from the UAE Federal Tax Authority; confirm with them or a licensed tax agent. Not legal or tax advice.</div>
+<h2>UAE corporate tax at a glance</h2><ul><li><strong>0%</strong> on taxable profit up to AED 375,000.</li><li><strong>9%</strong> on taxable profit above AED 375,000.</li><li>Applies to financial years starting on or after 1 June 2023.</li><li>Qualifying Free Zone Persons and some other cases follow different rules.</li></ul><p>Example: profit AED 600,000 gives tax of (600,000 − 375,000) × 9% = AED 20,250.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the UAE corporate tax rate?</summary><p>0% on taxable profit up to AED 375,000 and 9% above that.</p></details>
+<details><summary>Do free zone companies pay corporate tax?</summary><p>It depends. Qualifying Free Zone Persons can have a 0% rate on qualifying income. Check with the Federal Tax Authority.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Setup cost estimator</a></li><li><a href="corporate-tax-calculator-uae.html">Corporate tax calculator</a></li><li><a href="vat-registration-checker-uae.html">VAT registration checker</a></li><li><a href="free-zone-vs-mainland-uae.html">Free zone vs mainland</a></li><li><a href="corporate-tax-registration-checklist.html">Tax registration checklist</a></li><li><a href="examples.html">Corporate tax examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Business Setup Costs · <a href="privacy.html">Privacy</a> · Planning estimates, not quotes.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var p=parseFloat(f.profit.value);
+if(isNaN(p))return fail("Please enter taxable profit.");
+var t=p<=375000?0:(p-375000)*0.09;
+show('<div>Estimated corporate tax</div><div class="big">'+money(t)+'</div><table><tr><td>Taxable profit</td><td>'+money(p)+'</td></tr><tr><td>Part taxed at 0% (up to 375,000)</td><td>'+money(Math.min(Math.max(p,0),375000))+'</td></tr><tr><td>Part taxed at 9%</td><td>'+money(Math.max(p-375000,0))+'</td></tr><tr><td>Profit after tax</td><td>'+money(p-t)+'</td></tr></table><p>Does not cover special regimes such as Qualifying Free Zone Persons or large multinationals.</p>');
+});
+})();
+</script>
+</body>
+</html>
